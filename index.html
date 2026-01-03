@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening – Corporate UI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 90px;
+            margin-bottom: 10px;
+        }
+
+        .main-title {
+            font-size: 2.6em;
+            font-weight: 700;
+            color: #1f2d3d;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e6e9ef;
+        }
+
+        .label {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 0.98em;
+            outline: none;
+            resize: vertical;
+            transition: .25s;
+        }
+
+        textarea:focus {
+            border-color: #2563eb;
+            background: white;
+        }
+
+        
+        .upload-box {
+            border: 2px dashed #cbd5e1;
+            padding: 45px;
+            border-radius: 16px;
+            background: #f8fafc;
+            text-align: center;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            border-color: #2563eb;
+            background: #eef4ff;
+        }
+
+        .upload-box input { display: none; }
+
+        .upload-box-icon {
+            font-size: 3em;
+            color: #2563eb;
+        }
+
+        .upload-text {
+            font-size: 1.1em;
+            color: #334155;
+            margin-top: 10px;
+        }
+
+        .file-list {
+            margin-top: 18px;
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .file-item {
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #dce3ec;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .remove-file {
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: #2563eb;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            background: #1e4fcc;
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            margin: auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text { margin-top: 10px; color: #475569; }
+
+        
+        .results {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            animation: fadeUp .5s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #1e293b;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .rank-badge {
+            background: #2563eb;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .score-box {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .score-box-value {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .score-box-label {
+            font-size: 0.88em;
+            color: #475569;
+        }
+
+        .skills-section {
+            margin-top: 18px;
+        }
+
+        .skills-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .skill-tag {
+            background: #e0e7ff;
+            padding: 6px 12px;
+            border-radius: 14px;
+            margin: 4px;
+            font-size: 0.82em;
+            color: #3730a3;
+            display: inline-block;
+        }
+
+        .matched {
+            background: #bbf7d0;
+            color: #166534;
+        }
+
+        
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        
+        <div class="header">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/004/885/882/small/ai-artificial-intelligence-logo-in-hands-artificial-intelligence-and-machine-learning-concept-sphere-grid-wave-with-binary-code-big-data-innovation-technology-neural-networks-illustration-vector.jpg" class="logo">
+            <h1 class="main-title">AI Resume Screening System</h1>
+            <p class="subtitle">Smart, Fast & Corporate-Ready Hiring Tool</p>
+        </div>
+
+     
+        <div class="card">
+
+            <form id="resumeForm">
+                
+                
+                <label class="label">📋 Job Description *</label>
+                <textarea id="job_description" name="job_description" rows="6" 
+                          placeholder="Describe required skills, qualifications, experience..."
+                          required></textarea>
+
+                <br><br>
+
+                
+                <label class="label">📁 Upload Resumes *</label>
+
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="resumes" name="resumes" multiple accept=".pdf,.txt">
+                    <div class="upload-box-icon">📄</div>
+                    <div class="upload-text">Click to select or drag resumes here</div>
+                </div>
+
+                <div class="file-list" id="fileList"></div>
+
+                <button class="btn" type="submit" id="analyzeBtn">Analyze Resumes</button>
+
+            </form>
+
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p class="loading-text">Processing resumes...</p>
+            </div>
+
+            
+            <div class="error" id="error"></div>
+
+            
+            <div class="results" id="results"></div>
+
+        </div>
+    </div>
+
+<script>
+    let selectedFiles = [];
+    const fileInput = document.getElementById("resumes");
+    const uploadBox = document.getElementById("uploadBox");
+    const fileList = document.getElementById("fileList");
+
+    uploadBox.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", (e) => {
+        selectedFiles = Array.from(e.target.files);
+        displayFiles();
+    });
+
+    function displayFiles() {
+        if (selectedFiles.length === 0) {
+            fileList.style.display = "none";
+            return;
+        }
+
+        fileList.style.display = "block";
+        fileList.innerHTML = "";
+
+        selectedFiles.forEach((file, index) => {
+            const item = document.createElement("div");
+            item.className = "file-item";
+            item.innerHTML = `
+                <span>📄 ${file.name}</span>
+                <span class="remove-file" onclick="removeFile(${index})">✖</span>
+            `;
+            fileList.appendChild(item);
+        });
+    }
+
+    function removeFile(index) {
+        selectedFiles.splice(index, 1);
+
+        const dt = new DataTransfer();
+        selectedFiles.forEach(f => dt.items.add(f));
+        fileInput.files = dt.files;
+
+        displayFiles();
+    }
+
+    
+    document.getElementById("resumeForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const fd = new FormData();
+        fd.append("job_description", document.getElementById("job_description").value);
+
+        selectedFiles.forEach(f => fd.append("resumes", f));
+
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("analyzeBtn").disabled = true;
+
+        try {
+            const res = await fetch("/analyze", { method: "POST", body: fd });
+            const data = await res.json();
+
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("analyzeBtn").disabled = false;
+
+            if (data.success) {
+                showResults(data.results);
+            } else {
+                showError(data.error || "An error occurred");
+            }
+
+        } catch {
+            showError("Network error. Try again.");
+        }
+    });
+
+    
+    function showResults(results) {
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "";
+        resultsDiv.style.display = "block";
+
+        results.forEach(res => {
+            const card = document.createElement("div");
+            card.className = "result-card";
+
+            card.innerHTML = `
+                <div class="result-header">
+                    <div>${res.filename}</div>
+                    <div class="rank-badge">Rank #${res.rank}</div>
+                </div>
+
+                <div class="score-grid">
+                    <div class="score-box">
+                        <div class="score-box-value">${res.fit_score}%</div>
+                        <div class="score-box-label">Fit Score</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-box-value">${res.category}</div>
+                        <div class="score-box-label">Category</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-box-value">${res.category_confidence}%</div>
+                        <div class="score-box-label">Confidence</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-box-value">${res.experience_years} yrs</div>
+                        <div class="score-box-label">Experience</div>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <div class="skills-title">Matched Skills (${res.matched_skills.length})</div>
+                    ${res.matched_skills.length === 0 
+                        ? `<em>No matched skills</em>` 
+                        : res.matched_skills.map(s => `<span class="skill-tag matched">${s}</span>`).join("")}
+                </div>
+
+                <div class="skills-section">
+                    <div class="skills-title">All Extracted Skills (${res.total_skills.length})</div>
+                    ${res.total_skills.map(s => `<span class="skill-tag">${s}</span>`).join("")}
+                </div>
+            `;
+
+            resultsDiv.appendChild(card);
+        });
+    }
+
+    function showError(msg) {
+        const err = document.getElementById("error");
+        err.textContent = msg;
+        err.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
